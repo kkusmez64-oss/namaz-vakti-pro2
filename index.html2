@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Namaz Vakti Pro</title>
+  <style>
+    :root {
+      --bg-dark: #07201b;
+      --bg-card: #0d322a;
+      --bg-card-active: #124438;
+      --accent: #f3c64f;
+      --text-main: #f4f7f5;
+      --text-muted: #9ab3aa;
+      --border: rgba(243, 198, 79, 0.25);
+      --success: #2ecc71;
+      --danger: #e74c3c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(180deg, #051814 0%, #0a2a23 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding-bottom: 84px;
+    }
+
+    .app-container {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: #0d3b31;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .brand h1 {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .brand h1 span {
+      color: var(--accent);
+    }
+
+    .city-badge {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+    }
+
+    .hero-card, .card-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+
+    .hero-city {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .live-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(46, 204, 113, 0.12);
+      border: 1px solid rgba(46, 204, 113, 0.35);
+      color: #a8f0c6;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--success);
+    }
+
+    .countdown-area {
+      text-align: center;
+      padding: 6px 0 14px;
+    }
+
+    .countdown-label {
+      font-size: 12px;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .next-prayer-name {
+      font-size: 24px;
+      font-weight: 700;
+      margin: 4px 0;
+    }
+
+    .countdown-timer {
+      font-size: 40px;
+      font-weight: 700;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 55%;
+      background: linear-gradient(90deg, #2ecc71, var(--accent));
+      border-radius: 99px;
+    }
+
+    .date-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .alarm-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .alarm-row h3 {
+      font-size: 14px;
+      margin-bottom: 2px;
+    }
+
+    .alarm-row p {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .btn-gold {
+      background: var(--accent);
+      color: #07201b;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-dark {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-main);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .section-header h2 {
+      font-size: 13px;
+      letter-spacing: 0.8px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .prayer-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .prayer-item {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .prayer-item.active {
+      background: var(--bg-card-active);
+      border-color: var(--accent);
+    }
+
+    .prayer-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .prayer-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+    }
+
+    .prayer-name {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .prayer-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .prayer-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .prayer-time {
+      font-size: 19px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bell-toggle {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(243, 198, 79, 0.14);
+      color: var(--accent);
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .bell-toggle.muted {
+      opacity: 0.45;
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+
+    /* Kaza Takip Tablosu */
+    .month-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .month-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .kaza-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.45;
+      margin-bottom: 12px;
+    }
+
+    .kaza-table-wrap {
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(0, 0, 0, 0.18);
+    }
+
+    table.kaza-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    table.kaza-table th,
+    table.kaza-table td {
+      padding: 8px 4px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    table.kaza-table th {
+      color: var(--accent);
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.04);
+      font-size: 12px;
+    }
+
+    table.kaza-table th:first-child,
+    table.kaza-table td:first-child {
+      text-align: left;
+      padding-left: 8px;
+      min-width: 52px;
+    }
+
+    .day-num {
+      font-weight: 700;
+      font-size: 13px;
+      line-height: 1.1;
+    }
+
+    .day-name {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .kaza-cell-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      background: transparent;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .kaza-cell-btn.done {
+      background: #1ea85a;
+      border-color: #2ecc71;
+      color: #ffffff;
+    }
+
+    .kaza-cell-btn.missed {
+      background: #c0392b;
+      border-color: #e74c3c;
+      color: #ffffff;
+    }
+
+    .kaza-total-row td {
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.04);
+      vertical-align: top;
+      padding-top: 10px;
+      padding-bottom: 10px;
+    }
+
+    .sum-ok {
+      color: #4cd988;
+      display: block;
+      font-size: 12px;
+    }
+
+    .sum-no {
+      color: #ff6b6b;
+      display: block;
+      font-size: 12px;
+    }
+
+    .tab-page {
+      display: none;
+    }
+
+    .tab-page.active {
+      display: block;
+    }
+
+    .zikir-count {
+      font-size: 46px;
+      font-weight: 700;
+      color: var(--accent);
+      text-align: center;
+      margin: 16px 0;
+    }
+
+    .zikir-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    textarea {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--text-main);
+      padding: 10px 12px;
+      font-size: 14px;
+      margin-top: 8px;
+    }
+
+    .surah-item {
+      padding: 12px 4px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .surah-item:last-child {
+      border-bottom: none;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #061b16;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 4px 14px;
+      z-index: 100;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      color: var(--accent);
+    }
+
+    .nav-btn span.ico {
+      font-size: 17px;
+    }
+
+    .toast {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent);
+      color: #07201b;
+      padding: 9px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      display: none;
+      z-index: 200;
+    }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast"></div>
+
+  <div class="app-container">
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon">🌙</div>
+        <h1>Namaz Vakti <span>Pro</span></h1>
+      </div>
+      <div class="city-badge">📍 Silivri, İstanbul</div>
+    </header>
+
+    <!-- VAKİTLER -->
+    <div id="page-vakitler" class="tab-page active">
+      <section class="hero-card">
+        <div class="hero-top">
+          <span class="hero-city">Silivri, İstanbul</span>
+          <span class="live-badge"><span class="live-dot"></span>Canlı Vakit</span>
+        </div>
+
+        <div class="countdown-area">
+          <div class="countdown-label">Sonraki Vakit</div>
+          <div id="nextName" class="next-prayer-name">Yükleniyor...</div>
+          <div id="countdown" class="countdown-timer">--:--:--</div>
+        </div>
+
+        <div class="progress-bar">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+
+        <div class="date-row">
+          <span id="gregorianDate"></span>
+          <span id="hijriDate"></span>
+        </div>
+      </section>
+
+      <section class="card-box alarm-row">
+        <div>
+          <h3>Uzun Ezan Uyarısı (~20 sn)</h3>
+          <p id="alarmStatus">Vakit girdiğinde uzun sesli uyarı çalar</p>
+        </div>
+        <button class="btn-gold" onclick="playLongAdhanTone()">Sesi Test Et</button>
+      </section>
+
+      <div class="section-header">
+        <h2>Günlük Vakitler</h2>
+        <button class="btn-dark" onclick="fetchTimes()">Yenile</button>
+      </div>
+
+      <div id="prayerList" class="prayer-list"></div>
+    </div>
+
+    <!-- KIBLE -->
+    <div id="page-kible" class="tab-page">
+      <div class="card-box">
+        <h3 style="margin-bottom:8px;">Kıble Yönü (Silivri, İstanbul)</h3>
+        <p style="font-size:13px; color:var(--text-muted); line-height:1.5;">
+          Silivri için yaklaşık Kıble açısı <strong>152° (Güneydoğu)</strong> civarındadır. Telefonunuzu yatay tutarak güneydoğu yönüne hizalayabilirsiniz.
+        </p>
+      </div>
+    </div>
+
+    <!-- KAZA TAKİP -->
+    <div id="page-kaza" class="tab-page">
+      <div class="card-box">
+        <div class="month-bar">
+          <button class="btn-dark" onclick="changeMonth(-1)">◀ Önceki</button>
+          <div id="kazaMonthTitle" class="month-title">Aralık 2026</div>
+          <button class="btn-dark" onclick="changeMonth(1)">Sonraki ▶</button>
+        </div>
+        <p class="kaza-hint">
+          Hücreye dokunun: 1. dokunuş <strong>✓ Kıldım</strong>, 2. dokunuş <strong>✕ Kılmadım</strong>, 3. dokunuş temizler.
+        </p>
+        <div class="kaza-table-wrap">
+          <table class="kaza-table">
+            <thead>
+              <tr>
+                <th>Gün</th>
+                <th>Sabah</th>
+                <th>Öğle</th>
+                <th>İkindi</th>
+                <th>Akşam</th>
+                <th>Yatsı</th>
+              </tr>
+            </thead>
+            <tbody id="kazaTableBody"></tbody>
+            <tfoot id="kazaTableFoot"></tfoot>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- KUR'AN -->
+    <div id="page-kuran" class="tab-page">
+      <div class="card-box">
+        <h3 style="margin-bottom:8px;">Kısa Sureler & Dualar</h3>
+        <div class="surah-item"><strong>Fatiha Suresi</strong><br><span style="font-size:12px;color:var(--text-muted);">Hamd alemlerin Rabbi olan Allah’a mahsustur...</span></div>
+        <div class="surah-item"><strong>İhlas Suresi</strong><br><span style="font-size:12px;color:var(--text-muted);">De ki: O Allah birdir, Samed’dir...</span></div>
+        <div class="surah-item"><strong>Felak Suresi</strong><br><span style="font-size:12px;color:var(--text-muted);">De ki: Yarattığı şeylerin şerrinden sabahın Rabbine sığınırım...</span></div>
+        <div class="surah-item"><strong>Nas Suresi</strong><br><span style="font-size:12px;color:var(--text-muted);">De ki: İnsanların Rabbine sığınırım...</span></div>
+      </div>
+    </div>
+
+    <!-- ZİKİRMATİK -->
+    <div id="page-zikir" class="tab-page">
+      <div class="card-box">
+        <h3>Zikirmatik</h3>
+        <div id="zikirCount" class="zikir-count">0</div>
+        <div class="zikir-actions">
+          <button class="btn-gold" onclick="addZikir()">+1 Zikir</button>
+          <button class="btn-dark" onclick="resetZikir()">Sıfırla</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- NOTLAR -->
+    <div id="page-notlar" class="tab-page">
+      <div class="card-box">
+        <h3>Kişisel Notlar</h3>
+        <textarea id="noteInput" rows="5" placeholder="Notunuzu buraya yazın..."></textarea>
+        <div style="margin-top:10px; text-align:right;">
+          <button class="btn-gold" onclick="saveNote()">Kaydet</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <button id="nav-vakitler" class="nav-btn active" onclick="switchTab('vakitler')"><span class="ico">🕒</span><span>Vakitler</span></button>
+    <button id="nav-kible" class="nav-btn" onclick="switchTab('kible')"><span class="ico">🧭</span><span>Kıble</span></button>
+    <button id="nav-kaza" class="nav-btn" onclick="switchTab('kaza')"><span class="ico">📋</span><span>Kaza Takip</span></button>
+    <button id="nav-kuran" class="nav-btn" onclick="switchTab('kuran')"><span class="ico">📖</span><span>Kur'an</span></button>
+    <button id="nav-zikir" class="nav-btn" onclick="switchTab('zikir')"><span class="ico">📿</span><span>Zikir</span></button>
+    <button id="nav-notlar" class="nav-btn" onclick="switchTab('notlar')"><span class="ico">📝</span><span>Notlar</span></button>
+  </nav>
+
+  <script>
+    const prayerMeta = [
+      { key: "Fajr", label: "İmsak", sub: "Sabah namazı vakti", icon: "🌙" },
+      { key: "Sunrise", label: "Güneş", sub: "Güneş doğuşu", icon: "🌅" },
+      { key: "Dhuhr", label: "Öğle", sub: "Öğle namazı vakti", icon: "☀️" },
+      { key: "Asr", label: "İkindi", sub: "İkindi namazı vakti", icon: "🌤️" },
+      { key: "Maghrib", label: "Akşam", sub: "Akşam namazı vakti", icon: "🌇" },
+      { key: "Isha", label: "Yatsı", sub: "Yatsı namazı vakti", icon: "✨" }
+    ];
+
+    const kazaPrayers = ["Sabah", "Öğle", "İkindi", "Akşam", "Yatsı"];
+    const dayShortNames = ["Paz", "Pzt", "Sal", "Çar", "Per", "Cum", "Cmt"];
+    const monthNamesTr = [
+      "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
+      "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"
+    ];
+
+    let viewDate = new Date();
+    let kazaData = JSON.parse(localStorage.getItem("kazaTakipV1") || "{}");
+
+    function getMonthKey(d) {
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+    }
+
+    function changeMonth(delta) {
+      viewDate = new Date(viewDate.getFullYear(), viewDate.getMonth() + delta, 1);
+      renderKazaTable();
+    }
+
+    function cycleKazaCell(day, prayer) {
+      const mKey = getMonthKey(viewDate);
+      if (!kazaData[mKey]) kazaData[mKey] = {};
+      const cellKey = `${day}_${prayer}`;
+      const cur = kazaData[mKey][cellKey] || 0;
+      const next = (cur + 1) % 3;
+      if (next === 0) {
+        delete kazaData[mKey][cellKey];
+      } else {
+        kazaData[mKey][cellKey] = next;
+      }
+      localStorage.setItem("kazaTakipV1", JSON.stringify(kazaData));
+      renderKazaTable();
+    }
+
+    function renderKazaTable() {
+      const year = viewDate.getFullYear();
+      const month = viewDate.getMonth();
+      document.getElementById("kazaMonthTitle").textContent = `${monthNamesTr[month]} ${year}`;
+
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const mKey = getMonthKey(viewDate);
+      const monthMap = kazaData[mKey] || {};
+
+      const totals = {};
+      kazaPrayers.forEach(p => { totals[p] = { ok: 0, no: 0 }; });
+
+      let bodyHtml = "";
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dt = new Date(year, month, d);
+        const wName = dayShortNames[dt.getDay()];
+        let cellsHtml = "";
+
+        kazaPrayers.forEach(p => {
+          const st = monthMap[`${d}_${p}`] || 0;
+          let cls = "";
+          let sym = "";
+          if (st === 1) {
+            cls = "done";
+            sym = "✓";
+            totals[p].ok += 1;
+          } else if (st === 2) {
+            cls = "missed";
+            sym = "✕";
+            totals[p].no += 1;
+          }
+          cellsHtml += `<td><button class="kaza-cell-btn ${cls}" onclick="cycleKazaCell(${d}, '${p}')">${sym}</button></td>`;
+        });
+
+        bodyHtml += `
+          <tr>
+            <td><div class="day-num">${d}</div><div class="day-name">${wName}</div></td>
+            ${cellsHtml}
+          </tr>
+        `;
+      }
+
+      let footCells = "";
+      kazaPrayers.forEach(p => {
+        footCells += `
+          <td>
+            <span class="sum-ok">✓ ${totals[p].ok}</span>
+            <span class="sum-no">✕ ${totals[p].no}</span>
+          </td>
+        `;
+      });
+
+      document.getElementById("kazaTableBody").innerHTML = bodyHtml;
+      document.getElementById("kazaTableFoot").innerHTML = `
+        <tr class="kaza-total-row">
+          <td>Toplam</td>
+          ${footCells}
+        </tr>
+      `;
+    }
+
+    let timings = {
+      Fajr: "06:47",
+      Sunrise: "08:19",
+      Dhuhr: "13:08",
+      Asr: "15:26",
+      Maghrib: "17:46",
+      Isha: "19:13"
+    };
+
+    let enabledAlarms = JSON.parse(localStorage.getItem("enabledAlarms") || "null") || {
+      Fajr: true, Sunrise: true, Dhuhr: true, Asr: true, Maghrib: true, Isha: true
+    };
+
+    let zikir = Number(localStorage.getItem("zikirCount") || "0");
+    document.getElementById("zikirCount").textContent = zikir;
+    document.getElementById("noteInput").value = localStorage.getItem("userNote") || "";
+
+    let lastTriggered = "";
+    let audioCtx = null;
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      setTimeout(() => { t.style.display = "none"; }, 2800);
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll(".tab-page").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("page-" + tab).classList.add("active");
+      document.getElementById("nav-" + tab).classList.add("active");
+      if (tab === "kaza") renderKazaTable();
+    }
+
+    function addZikir() {
+      zikir += 1;
+      localStorage.setItem("zikirCount", String(zikir));
+      document.getElementById("zikirCount").textContent = zikir;
+    }
+
+    function resetZikir() {
+      zikir = 0;
+      localStorage.setItem("zikirCount", "0");
+      document.getElementById("zikirCount").textContent = "0";
+      showToast("Zikirmatik sıfırlandı");
+    }
+
+    function saveNote() {
+      localStorage.setItem("userNote", document.getElementById("noteInput").value);
+      showToast("Not kaydedildi");
+    }
+
+    function playLongAdhanTone() {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+
+      const notes = [
+        { f: 293.66, d: 1.5 },
+        { f: 329.63, d: 1.5 },
+        { f: 392.00, d: 2.0 },
+        { f: 440.00, d: 2.2 },
+        { f: 392.00, d: 1.8 },
+        { f: 329.63, d: 2.0 },
+        { f: 293.66, d: 2.4 },
+        { f: 220.00, d: 2.2 },
+        { f: 293.66, d: 3.2 }
+      ];
+
+      let now = audioCtx.currentTime + 0.05;
+      notes.forEach(n => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(n.f, now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.22, now + 0.15);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + n.d);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + n.d + 0.05);
+        now += n.d;
+      });
+      showToast("Uzun uyarı sesi çalıyor (~20 sn)");
+    }
+
+    function toggleAlarm(key) {
+      enabledAlarms[key] = !enabledAlarms[key];
+      localStorage.setItem("enabledAlarms", JSON.stringify(enabledAlarms));
+      renderPrayers();
+    }
+
+    function toMinutes(hhmm) {
+      const [h, m] = hhmm.split(":").map(Number);
+      return h * 60 + m;
+    }
+
+    function getNextPrayer() {
+      const now = new Date();
+      const curMin = now.getHours() * 60 + now.getMinutes();
+      for (const p of prayerMeta) {
+        if (toMinutes(timings[p.key]) > curMin) {
+          return { ...p, time: timings[p.key], tomorrow: false };
+        }
+      }
+      return { ...prayerMeta[0], time: timings.Fajr, tomorrow: true };
+    }
+
+    function renderPrayers() {
+      const next = getNextPrayer();
+      const list = document.getElementById("prayerList");
+      list.innerHTML = prayerMeta.map(p => {
+        const isActive = p.key === next.key;
+        const isMuted = !enabledAlarms[p.key];
+        return `
+          <div class="prayer-item ${isActive ? 'active' : ''}">
+            <div class="prayer-left">
+              <div class="prayer-icon">${p.icon}</div>
+              <div>
+                <div class="prayer-name">${p.label}</div>
+                <div class="prayer-sub">${isActive ? 'Sıradaki vakit' : p.sub}</div>
+              </div>
+            </div>
+            <div class="prayer-right">
+              <div class="prayer-time">${timings[p.key]}</div>
+              <button class="bell-toggle ${isMuted ? 'muted' : ''}" onclick="toggleAlarm('${p.key}')">
+                ${isMuted ? '🔕' : '🔔'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function updateClock() {
+      const now = new Date();
+      const next = getNextPrayer();
+      document.getElementById("nextName").textContent = next.label;
+
+      const [th, tm] = next.time.split(":").map(Number);
+      const target = new Date(now);
+      target.setHours(th, tm, 0, 0);
+      if (next.tomorrow) target.setDate(target.getDate() + 1);
+
+      const diffSec = Math.max(0, Math.floor((target - now) / 1000));
+      const hh = String(Math.floor(diffSec / 3600)).padStart(2, "0");
+      const mm = String(Math.floor((diffSec % 3600) / 60)).padStart(2, "0");
+      const ss = String(diffSec % 60).padStart(2, "0");
+      document.getElementById("countdown").textContent = `${hh}:${mm}:${ss}`;
+
+      const curHM = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+      if (curHM !== lastTriggered) {
+        for (const p of prayerMeta) {
+          if (timings[p.key] === curHM && enabledAlarms[p.key]) {
+            lastTriggered = curHM;
+            playLongAdhanTone();
+            break;
+          }
+        }
+      }
+    }
+
+    async function fetchTimes() {
+      try {
+        const res = await fetch("https://api.aladhan.com/v1/timingsByCity?city=Silivri&country=Turkey&method=13");
+        const data = await res.json();
+        if (data && data.data && data.data.timings) {
+          const t = data.data.timings;
+          timings = {
+            Fajr: t.Fajr.slice(0, 5),
+            Sunrise: t.Sunrise.slice(0, 5),
+            Dhuhr: t.Dhuhr.slice(0, 5),
+            Asr: t.Asr.slice(0, 5),
+            Maghrib: t.Maghrib.slice(0, 5),
+            Isha: t.Isha.slice(0, 5)
+          };
+          if (data.data.date && data.data.date.hijri) {
+            const h = data.data.date.hijri;
+            document.getElementById("hijriDate").textContent = `${h.day} ${h.month.en} ${h.year}`;
+          }
+          showToast("Vakitler güncellendi");
+        }
+      } catch (e) {}
+      renderPrayers();
+      updateClock();
+    }
+
+    document.getElementById("gregorianDate").textContent = new Date().toLocaleDateString("tr-TR", {
+      day: "numeric", month: "long", year: "numeric", weekday: "long"
+    });
+
+    renderPrayers();
+    updateClock();
+    fetchTimes();
+    setInterval(updateClock, 1000);
+  </script>
+</body>
+</html>
